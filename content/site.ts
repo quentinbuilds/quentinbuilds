@@ -20,6 +20,7 @@ export const links = {
 export const ui = {
   nav: {
     work: { en: "Work", sv: "Arbete", de: "Arbeit" },
+    about: { en: "About", sv: "Om mig", de: "Über mich" },
     hackathons: { en: "Hackathons", sv: "Hackathons", de: "Hackathons" },
     playbook: { en: "Playbook", sv: "Playbook", de: "Playbook" },
     book: { en: "Chat with me", sv: "Prata med mig", de: "Sprich mit mir" },
@@ -373,4 +374,59 @@ export const note: Record<"en" | "sv" | "de", string[]> = {
     "Tagsüber studiere ich International Business an der Universität Lund. Den Rest der Zeit baue ich, laufe mit Gründern oder bin zur blauen Stunde mit der Kamera unterwegs.",
     "Wenn du etwas baust oder Leute unterstützt, die es tun, erzähl mir davon.",
   ],
+};
+
+export const pages = {
+  work: {
+    km: "KM 1",
+    title: { en: "Work", sv: "Arbete", de: "Arbeit" },
+    lead: {
+      en: "Four things I'm building or growing right now: an agency, a startup, a running brand and an AI product.",
+      sv: "Fyra saker jag bygger eller driver just nu: en byrå, ett startup, ett löparvarumärke och en AI-produkt.",
+      de: "Vier Dinge, die ich gerade baue oder wachsen lasse: eine Agentur, ein Startup, eine Laufmarke und ein KI-Produkt.",
+    },
+    teaser: { en: "4 things I'm building", sv: "4 saker jag bygger", de: "4 Dinge, die ich baue" },
+  },
+  hackathons: {
+    km: "KM 2",
+    title: { en: "Hackathons", sv: "Hackathons", de: "Hackathons" },
+    lead: {
+      en: "Six hackathons, one prize, two products that kept going after the weekend.",
+      sv: "Sex hackathons, ett pris, två produkter som levde vidare efter helgen.",
+      de: "Sechs Hackathons, ein Preis, zwei Produkte, die nach dem Wochenende weiterliefen.",
+    },
+    teaser: { en: "6 hackathons · 1 prize", sv: "6 hackathons · 1 pris", de: "6 Hackathons · 1 Preis" },
+  },
+  playbook: {
+    km: "KM 3",
+    title: { en: "Playbook", sv: "Playbook", de: "Playbook" },
+    lead: {
+      en: "Free guides from my own work. Take what's useful.",
+      sv: "Gratis guider från mitt eget arbete. Ta det som är användbart.",
+      de: "Kostenlose Guides aus meiner eigenen Arbeit. Nimm, was dir hilft.",
+    },
+    teaser: { en: "Free guides, no email needed", sv: "Gratis guider, ingen mejl behövs", de: "Kostenlose Guides, ohne E-Mail" },
+  },
+  about: {
+    km: "KM 4",
+    title: { en: "About", sv: "Om mig", de: "Über mich" },
+    lead: {
+      en: "Where I started, the audience I built, and what I shoot when I'm not building.",
+      sv: "Var jag började, publiken jag byggt och vad jag fotograferar när jag inte bygger.",
+      de: "Wo ich angefangen habe, die Reichweite, die ich aufgebaut habe, und was ich fotografiere, wenn ich nicht baue.",
+    },
+    teaser: { en: "Story, reach, photos", sv: "Historia, räckvidd, foton", de: "Story, Reichweite, Fotos" },
+  },
+  book: {
+    km: "KM 5",
+    title: { en: "Chat with me", sv: "Prata med mig", de: "Sprich mit mir" },
+    teaser: { en: "Finish line: book a call", sv: "Mållinje: boka ett samtal", de: "Ziellinie: Call buchen" },
+  },
+  routeTitle: {
+    en: "Pick a stop on the route",
+    sv: "Välj ett stopp på rutten",
+    de: "Wähle einen Halt auf der Route",
+  },
+  routeHint: { en: "Scroll to run the route", sv: "Scrolla för att springa rutten", de: "Scrollen, um die Route zu laufen" },
+  open: { en: "Open", sv: "Öppna", de: "Öffnen" },
 };

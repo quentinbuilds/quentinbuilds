@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-
-const RUN = [" o \n/|\\\n/ \\", " o \n-|-\n | \\", " o \n\\|/\n/ |", " o \n-|-\n/ |"];
+import { RunnerFigure, spark } from "./runner";
 
 /**
  * The route: a dotted path that runs through every kilometre marker ([data-km]) on the page.
@@ -13,6 +12,8 @@ export default function RouteMap({ children }: { children: React.ReactNode }) {
   const base = useRef<SVGPathElement>(null);
   const live = useRef<SVGPathElement>(null);
   const runner = useRef<HTMLDivElement>(null);
+  const fig = useRef<HTMLCanvasElement>(null);
+  const sparks = useRef<HTMLDivElement>(null);
   const tag = useRef<HTMLSpanElement>(null);
   const svg = useRef<SVGSVGElement>(null);
 
@@ -22,7 +23,8 @@ export default function RouteMap({ children }: { children: React.ReactNode }) {
     let total = 0;
     let table: { len: number; x: number; y: number }[] = [];
     let marks: { el: HTMLElement; y: number; label: string }[] = [];
-    let cur = 0, target = 0, raf = 0, frame = 0, lastLen = 0;
+    let cur = 0, target = 0, raf = 0, lastLen = 0, phase = 0, speed = 0, facing: 1 | -1 = 1, lastX = 0, lastSpark = 0;
+    const figure = new RunnerFigure(fig.current!, 64);
 
     const build = () => {
       const box = el.getBoundingClientRect();
@@ -96,11 +98,18 @@ export default function RouteMap({ children }: { children: React.ReactNode }) {
       live.current!.style.strokeDashoffset = `${total - cur}`;
       const i = Math.min(table.length - 1, Math.round((cur / total) * (table.length - 1)));
       const p = table[i];
-      if (Math.abs(cur - lastLen) > 3) { frame = (frame + 1) % RUN.length; lastLen = cur; }
+      const moved = Math.abs(cur - lastLen);
+      lastLen = cur;
+      phase += moved * 0.11;
+      speed = Math.min(1, speed * 0.9 + moved * 0.05);
+      if (Math.abs(p.x - lastX) > 0.6) facing = p.x > lastX ? 1 : -1;
+      lastX = p.x;
       const r = runner.current!;
-      r.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
+      r.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -78%)`;
       r.classList.toggle("is-right", p.x > el.clientWidth / 2);
-      r.firstChild!.textContent = RUN[frame];
+      const now = performance.now();
+      figure.draw(phase, speed, facing, now);
+      if (!reduced && speed > 0.25 && now - lastSpark > 50 && sparks.current) { spark(sparks.current, p.x, p.y + 4); lastSpark = now; }
       let passed = "KM 0";
       for (const m of marks) {
         const on = p.y >= m.y - 2;
@@ -113,10 +122,10 @@ export default function RouteMap({ children }: { children: React.ReactNode }) {
     const loop = () => {
       cur += (target - cur) * (reduced ? 1 : 0.14);
       paint();
-      if (Math.abs(target - cur) > 0.5) raf = requestAnimationFrame(loop);
-      else raf = 0;
+      raf = reduced && Math.abs(target - cur) < 0.5 ? 0 : requestAnimationFrame(loop);
     };
     const onScroll = () => { measure(); if (!raf) raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
 
     build();
     const ro = new ResizeObserver(() => build());
@@ -148,8 +157,9 @@ export default function RouteMap({ children }: { children: React.ReactNode }) {
           <path ref={base} className="route__base" />
           <path ref={live} className="route__live" />
         </svg>
+        <div ref={sparks} className="sparks" />
         <div ref={runner} className="runner">
-          <span>{RUN[0]}</span>
+          <canvas ref={fig} />
           <span ref={tag} className="runner__tag">KM 0</span>
         </div>
       </div>

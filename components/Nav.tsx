@@ -26,7 +26,6 @@ export default function Nav({ lang }: { lang: Locale }) {
 
   const rest = pathname.replace(/^\/(en|sv|de)(?=\/|$)/, "");
   const home = `/${lang}`;
-  const onHome = rest === "" || rest === "/";
 
   return (
     <header className={`nav${scrolled ? " is-scrolled" : ""}${hidden ? " is-hidden" : ""}`}>
@@ -35,9 +34,11 @@ export default function Nav({ lang }: { lang: Locale }) {
         MR<b>.</b>Q
       </Link>
       <nav className="nav__links" aria-label="Primary">
-        <a className="hide-sm" href={onHome ? "#work" : `${home}#work`}>{t(ui.nav.work, lang)}</a>
-        <a className="hide-sm" href={onHome ? "#hackathons" : `${home}#hackathons`}>{t(ui.nav.hackathons, lang)}</a>
-        <a className="hide-sm" href={onHome ? "#playbook" : `${home}#playbook`}>{t(ui.nav.playbook, lang)}</a>
+        {(["work", "hackathons", "playbook", "about"] as const).map((k) => (
+          <Link key={k} className="hide-sm" href={`${home}/${k}`} aria-current={rest === `/${k}` ? "page" : undefined}>
+            {t(ui.nav[k], lang)}
+          </Link>
+        ))}
         <div className="lang" role="group" aria-label="Language">
           {locales.map((l) => (
             <Link key={l} href={`/${l}${rest}`} aria-current={l === lang} hrefLang={l}>

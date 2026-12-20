@@ -352,3 +352,92 @@ main { position: relative; }
 .book__cal > :not(.book__loading) { position: relative; z-index: 1; }
 @media (max-width: 760px) { .runner__tag { display: none; } }
 .runner.is-right .runner__tag { left: auto; right: 140%; }
+
+/* ---------- Runner (canvas) ---------- */
+.runner { font-size: 0; text-shadow: none; }
+.runner canvas { display: block; filter: drop-shadow(0 0 10px rgba(255, 138, 61, 0.55)); }
+.runner__tag { font-family: var(--font-mono); font-size: 10px; }
+.sparks { position: absolute; inset: 0; pointer-events: none; }
+.spark {
+  position: absolute; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 8px var(--sodium), 0 0 2px #fff;
+  animation: spark 0.8s var(--ease-out) forwards;
+}
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+
+/* ---------- Journey (home route) ---------- */
+.journey { position: relative; height: 420vh; z-index: 1; }
+.journey__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.journey__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.j-far { fill: #1a2160; opacity: 0.9; transform: translateX(calc(var(--jp, 0) * -30px)); }
+.j-mid { fill: #121850; transform: translateX(calc(var(--jp, 0) * -60px)); }
+.j-near { fill: #0a0f33; }
+.j-moon { transform: translateY(calc(var(--jp, 0) * 60px)); }
+.j-lights circle { fill: rgba(246, 236, 217, 0.6); animation: twinkle 3s ease-in-out infinite; }
+.j-lights circle.warm { fill: var(--gold); }
+@keyframes twinkle { 50% { opacity: 0.25; } }
+.j-road { fill: none; stroke: #1d2459; stroke-width: 26; stroke-linecap: round; }
+.j-road-line { fill: none; stroke: rgba(246, 236, 217, 0.22); stroke-width: 2; stroke-dasharray: 10 14; }
+.j-road-lit { fill: none; stroke: url(#litGrad); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 10px rgba(255, 138, 61, 0.9)); }
+.j-start { fill: var(--cream); }
+.j-stop line { stroke: rgba(246, 236, 217, 0.35); stroke-width: 2; }
+.j-stop circle { fill: var(--night); stroke: var(--mist); stroke-width: 2; transition: all 0.5s var(--ease-out); }
+.j-stop .core { fill: var(--mist); stroke: none; }
+.j-stop.is-on circle { stroke: var(--gold); fill: #2a1a2a; }
+.j-stop.is-on .core { fill: var(--sodium); filter: drop-shadow(0 0 8px var(--sodium)); }
+.j-sign {
+  position: absolute; transform: translate(-50%, -100%); padding: 8px 12px; border-radius: 12px;
+  background: rgba(5, 8, 22, 0.72); border: 1px solid var(--line); backdrop-filter: blur(8px);
+  display: grid; gap: 2px; text-align: center; white-space: nowrap; z-index: 3;
+  transition: border-color 0.4s, transform 0.5s var(--ease-out), background 0.4s;
+}
+.j-sign .mono { font-size: 10px; color: var(--mist); }
+.j-sign b { font-size: 16px; letter-spacing: -0.01em; }
+.j-sign.is-on { border-color: rgba(255, 138, 61, 0.7); background: rgba(40, 20, 30, 0.8); }
+.j-sign.is-on .mono { color: var(--gold); }
+.j-sign:hover { transform: translate(-50%, -100%) translateY(-4px); }
+.journey__runner { z-index: 4; }
+.journey__head { position: absolute; top: clamp(80px, 12vh, 120px); left: 0; right: 0; pointer-events: none; }
+.journey__head .h2 { font-size: clamp(30px, 4.2vw, 58px); max-width: 640px; }
+.journey__hint { color: var(--mist); margin-top: 14px; }
+.journey__panel { position: absolute; right: var(--pad); bottom: clamp(24px, 4vh, 48px); width: min(340px, calc(100% - 2 * var(--pad))); z-index: 5; }
+.journey__card {
+  padding: 22px; border-radius: 20px; background: rgba(10, 16, 48, 0.78); border: 1px solid rgba(255, 138, 61, 0.45);
+  backdrop-filter: blur(12px); box-shadow: 0 30px 80px -30px rgba(255, 90, 43, 0.5);
+  animation: cardIn 0.6s var(--ease-out);
+}
+.journey__card .mono { color: var(--gold); }
+.journey__card h3 { font-size: 30px; letter-spacing: -0.03em; margin: 6px 0 6px; }
+.journey__card p { margin: 0 0 16px; color: var(--mist); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@media (max-aspect-ratio: 1/1) {
+  .journey__panel { top: auto; bottom: 16px; left: var(--pad); right: var(--pad); width: auto; }
+  .journey__card { padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; }
+  .journey__card h3 { font-size: 22px; margin: 2px 0; }
+  .journey__card p { margin: 0; font-size: 14px; }
+  .journey__card .btn { grid-column: 2; grid-row: 1 / span 3; }
+  .journey__head { top: 80px; }
+  .j-sign b { font-size: 14px; }
+}
+
+/* ---------- Page header ---------- */
+.pagehead { padding: clamp(130px, 20vh, 200px) 0 10px; position: relative; z-index: 1; }
+.pagehead__title { font-size: clamp(60px, 12vw, 170px); line-height: 0.86; letter-spacing: -0.055em; font-weight: 800; margin: 20px 0 24px; }
+.pagehead__title span { background: linear-gradient(100deg, var(--cream) 20%, var(--gold) 60%, var(--sodium)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pagehead .lead { font-size: clamp(18px, 1.8vw, 24px); }
+.nextstop { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 40px 0 120px; position: relative; z-index: 1; }
+.nextstop__link { display: grid; gap: 6px; text-align: right; margin-left: auto; }
+.nextstop__link .mono { color: var(--sodium); }
+.nextstop__link:hover .nextstop__title { color: var(--gold); }
+.nextstop__title { font-weight: 800; font-size: clamp(34px, 5vw, 64px); letter-spacing: -0.04em; line-height: 1; transition: color 0.3s; }
+.nextstop a.next:hover b { color: var(--sodium); }
+
+/* ---------- Page transition ---------- */
+.curtain { position: fixed; inset: 0; z-index: 80; pointer-events: none; display: grid; }
+.curtain i { grid-area: 1 / 1; transform-origin: top; }
+.curtain i:nth-child(1) { background: var(--sodium); animation: curtain 0.9s 0s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+.curtain i:nth-child(2) { background: var(--ink); animation: curtain 0.9s 0.08s cubic-bezier(0.7, 0, 0.2, 1) forwards; transform: scaleY(1); }
+@keyframes curtain { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+.page-enter { animation: pageIn 1s 0.25s var(--ease-out) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(30px); } }
+@media (prefers-reduced-motion: reduce) { .curtain { display: none; } }
