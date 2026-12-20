@@ -99,6 +99,7 @@ export default function RouteMap({ children }: { children: React.ReactNode }) {
       if (Math.abs(cur - lastLen) > 3) { frame = (frame + 1) % RUN.length; lastLen = cur; }
       const r = runner.current!;
       r.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
+      r.classList.toggle("is-right", p.x > el.clientWidth / 2);
       r.firstChild!.textContent = RUN[frame];
       let passed = "KM 0";
       for (const m of marks) {

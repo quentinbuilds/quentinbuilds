@@ -351,3 +351,4 @@ main { position: relative; }
 .book__loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mist); z-index: 0; }
 .book__cal > :not(.book__loading) { position: relative; z-index: 1; }
 @media (max-width: 760px) { .runner__tag { display: none; } }
+.runner.is-right .runner__tag { left: auto; right: 140%; }
