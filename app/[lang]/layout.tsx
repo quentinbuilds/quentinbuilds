@@ -4,7 +4,6 @@ import { Bricolage_Grotesque, JetBrains_Mono, Instrument_Serif } from "next/font
 import { isLocale, locales } from "@/lib/i18n";
 import SmoothScroll from "@/components/SmoothScroll";
 import Sky from "@/components/Sky";
-import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
 import "../globals.css";
 
@@ -48,7 +47,6 @@ export default async function RootLayout({
         <a className="skip" href="#main">Skip to content</a>
         <Sky />
         <SmoothScroll />
-        <Cursor />
         <Nav lang={lang} />
         {children}
       </body>

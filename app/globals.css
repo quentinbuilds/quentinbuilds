@@ -82,17 +82,6 @@ img { max-width: 100%; display: block; }
 }
 
 /* ---------- Cursor ---------- */
-.cursor { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; mix-blend-mode: difference; }
-.cursor__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cream); transform: translate(-50%, -50%); }
-.cursor__ring {
-  position: fixed; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
-  border: 1px solid rgba(246, 236, 217, 0.7); transform: translate(-50%, -50%);
-  transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), background 0.3s;
-  display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--night);
-}
-.cursor.is-hover .cursor__ring { width: 64px; height: 64px; background: rgba(246, 236, 217, 0.95); }
-.cursor.is-ascii .cursor__ring { width: 90px; height: 90px; border-style: dashed; }
-@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 
 /* ---------- Nav ---------- */
 .nav {
