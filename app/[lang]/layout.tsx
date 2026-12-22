@@ -1,52 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { notFound } from "next/navigation";
-import { Bricolage_Grotesque, JetBrains_Mono, Instrument_Serif } from "next/font/google";
-import { isLocale, locales } from "@/lib/i18n";
-import SmoothScroll from "@/components/SmoothScroll";
-import Sky from "@/components/Sky";
+import { locales } from "@/lib/i18n";
+import { getLang, type Params } from "@/lib/page";
+import { ui } from "@/content/site";
 import Nav from "@/components/Nav";
+import Stage from "@/components/Stage";
 import "../globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+export const metadata: Metadata = { metadataBase: new URL("https://quentinbuilds.com"), icons: { icon: "/icon.svg" } };
+export const viewport: Viewport = { themeColor: "#061457" };
+export const generateStaticParams = () => locales.map((lang) => ({ lang }));
+export const dynamicParams = false;
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://quentinbuilds.com"),
-  title: "Quentin Feinäugle · Mr.Q builds",
-  description:
-    "Founder of Viralense, co-founder of Paradeq, hackathon builder and photographer from Lund, Sweden.",
-  openGraph: {
-    title: "Quentin Feinäugle · Mr.Q builds",
-    description: "Founder, hackathon builder, photographer. Lund, Sweden.",
-    url: "https://quentinbuilds.com",
-    siteName: "quentinbuilds.com",
-    type: "website",
-  },
-  icons: { icon: "/icon.svg" },
-};
-
-export const viewport: Viewport = { themeColor: "#070b1a" };
-
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
-
-export default async function RootLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ lang: string }>;
-}) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+export default async function RootLayout({ children, params }: Params & { children: React.ReactNode }) {
+  const lang = await getLang(params);
   return (
-    <html lang={lang} className={`${display.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang={lang} data-tone="night" suppressHydrationWarning>
+      <head><link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossOrigin="" /></head>
       <body>
-        <a className="skip" href="#main">Skip to content</a>
-        <Sky />
-        <SmoothScroll />
+        <a className="skip" href="#main">{ui.skip[lang]}</a>
+        <Stage />
         <Nav lang={lang} />
         {children}
       </body>

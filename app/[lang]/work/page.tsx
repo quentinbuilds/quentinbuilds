@@ -1,22 +1,9 @@
-import SubPage, { resolveLang } from "@/components/SubPage";
-import { ProjectsSection } from "@/components/sections";
-import { locales, t } from "@/lib/i18n";
-import { pages } from "@/content/site";
+import { WorkPage } from "@/components/pages";
+import { work } from "@/content/site";
+import { getLang, metadataFor, type Params } from "@/lib/page";
 
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
+export const generateMetadata = metadataFor("/work", work.title, work.lead);
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const lang = await resolveLang(params);
-  return { title: `${t(pages.work.title, lang)} · Mr.Q` };
-}
-
-export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
-  const lang = await resolveLang(params);
-  return (
-    <SubPage lang={lang} page="work">
-      <ProjectsSection lang={lang} hideHead />
-    </SubPage>
-  );
+export default async function Page({ params }: Params) {
+  return <WorkPage lang={await getLang(params)} />;
 }

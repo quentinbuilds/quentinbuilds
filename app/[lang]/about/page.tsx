@@ -1,25 +1,14 @@
-import SubPage, { resolveLang } from "@/components/SubPage";
-import { NoteSection,RootsSection,AudienceSection,LensSection } from "@/components/sections";
-import { locales, t } from "@/lib/i18n";
-import { pages } from "@/content/site";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { AboutPage } from "@/components/pages";
+import { about } from "@/content/site";
+import { getLang, metadataFor, type Params } from "@/lib/page";
 
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
+export const generateMetadata = metadataFor("/about", about.title, about.lead);
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const lang = await resolveLang(params);
-  return { title: `${t(pages.about.title, lang)} · Mr.Q` };
-}
+// Drop portrait.jpg or photos/<id>.jpg into /public and they show up on the next build.
+const has = (file: string) => existsSync(join(process.cwd(), "public", file));
 
-export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
-  const lang = await resolveLang(params);
-  return (
-    <SubPage lang={lang} page="about">
-      <NoteSection lang={lang} hideHead />
-      <RootsSection lang={lang} />
-      <AudienceSection lang={lang} />
-      <LensSection lang={lang} />
-    </SubPage>
-  );
+export default async function Page({ params }: Params) {
+  return <AboutPage lang={await getLang(params)} portrait={has("portrait.jpg")} photos={about.photos.map((p) => p.id).filter((id) => has(`photos/${id}.jpg`))} />;
 }
