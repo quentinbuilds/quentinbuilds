@@ -7,10 +7,10 @@ import type { Calm } from "@/lib/world/world";
  */
 export type Tone = "night" | "day";
 type State = { km: number; calm: Calm; tone: Tone; covered: boolean };
-const NONE: Calm = { x: 0.25, y: 0.5, w: 0.3, h: 0.3, amount: 0, color: "#081a6b" };
+const NONE: Calm = { x: 0.25, y: 0.5, w: 0.3, h: 0.3, amount: 0, color: look.calm[0] };
 
 export const stage = {
-  state: { km: -0.1, calm: NONE, tone: look.dawn < 0 ? "day" : "night", covered: false } as State,
+  state: { km: -0.1, calm: NONE, tone: "night", covered: false } as State,
   subs: new Set<(s: State) => void>(),
   frames: new Set<(f: { km: number; speed: number }) => void>(),
   set(p: Partial<State>) { Object.assign(this.state, p); this.subs.forEach((f) => f(this.state)); },

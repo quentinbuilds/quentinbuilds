@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { about, book, hackathons, links, playbook, ui, work } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
-import { look } from "@/lib/look";
 import Booking from "./Booking";
 import Footer from "./Footer";
 import HackMap from "./HackMap";
@@ -21,14 +20,14 @@ function Next({ lang, to, label, ground }: P & { to: string; label: string; grou
 }
 
 export function WorkPage({ lang }: P) {
-  const grounds = ["blue", "cream", "orange", "ink"];
+  const grounds = ["violet", "cream", "orange", "ink"];
   return (
     <>
       <main id="main">
         <Head km={1} title={work.title[lang]} lead={work.lead[lang]} />
         {work.projects.map((p, i) => (
           <article key={p.id} id={p.id} className="project over" data-ground={grounds[i]}>
-            <img src={`/stops/${look.id === "bluehour" ? "" : `${look.id}/`}${p.id}.jpg`} alt="" width={1200} height={1200} loading="lazy" />
+            <img src={`/stops/${p.id}.jpg`} alt="" width={1200} height={1200} loading="lazy" />
             <div className="project__text">
               <h2>{p.name}</h2>
               <p className="project__pitch">{p.pitch[lang]}</p>
@@ -55,7 +54,7 @@ export function HackathonsPage({ lang }: P) {
     <>
       <main id="main">
         <Head km={4.1} title={h.title[lang]} lead={h.lead[lang]} />
-        <section className="over band" data-ground="blue">
+        <section className="over band" data-ground="violet">
           <div className="band__head"><h2>{h.game.title[lang]}</h2><p>{h.game.help[lang]}</p></div>
           <HackMap lang={lang} />
         </section>
@@ -92,7 +91,7 @@ export function PlaybookPage({ lang }: P) {
           <div className="band__head"><h2>{guide.title[lang]}</h2><p>{guide.help[lang]}</p></div>
           <ul className="tips">{guide.tips.map((t) => <li key={t.t.en}><h3>{t.t[lang]}</h3><p>{t.b[lang]}</p></li>)}</ul>
         </section>
-        <Next lang={lang} to="about" label={ui.nav.about[lang]} ground="blue" />
+        <Next lang={lang} to="about" label={ui.nav.about[lang]} ground="violet" />
       </main>
       <Footer lang={lang} />
     </>
@@ -109,7 +108,7 @@ export function AboutPage({ lang, portrait = false, photos = [] }: P & { portrai
           {portrait && <Portrait src="/portrait.jpg" label={a.portrait[lang]} />}
           <div>{a.letter[lang].map((p) => <p key={p}>{p}</p>)}<p className="letter__sign">Mr.Q</p></div>
         </section>
-        <section className="over band" data-ground="blue">
+        <section className="over band" data-ground="violet">
           <h2>{a.numbersTitle[lang]}</h2>
           <ul className="numbers">{a.numbers.map((n) => <li key={n.l.en}><b>{n.n[lang]}</b><span>{n.l[lang]}</span></li>)}</ul>
         </section>

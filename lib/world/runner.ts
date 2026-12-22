@@ -2,7 +2,7 @@ import {
   BufferAttribute, DataTexture, FloatType, InstancedBufferAttribute, InstancedBufferGeometry,
   Mesh, NearestFilter, RGBAFormat, ShaderMaterial, Vector3, Vector4, Color, type IUniform,
 } from "three";
-import { look, tone } from "../look";
+import { look } from "../look";
 import { BONES, makeBones, pose } from "./pose";
 import { RUNNER_MESH } from "./runner-mesh";
 
@@ -126,7 +126,7 @@ export class Runners {
     this.inst = new InstancedBufferAttribute(new Float32Array(n * 4), 4);
     const col = (k: "shirt" | "bag") => {
       const a = new Float32Array(n * 3), c = new Color();
-      crew.forEach((r, i) => c.set(tone(r[k])).toArray(a, i * 3)); // Color converts to linear
+      crew.forEach((r, i) => c.set(r[k]).toArray(a, i * 3)); // Color converts to linear
       return new InstancedBufferAttribute(a, 3);
     };
     g.setAttribute("iPos", this.inst);
@@ -135,7 +135,7 @@ export class Runners {
     g.instanceCount = 1;
     this.uniforms = {
       uPose: { value: this.pose.tex }, uPhase: { value: 0 }, uFade: { value: 1 }, uLamp: { value: 0 },
-      uCap: { value: new Color(tone("#ff5c24")) }, uShorts: { value: new Color(tone("#121c4d")) }, uShoe: { value: new Color(tone("#f7edd6")) }, uLampCol: { value: new Color(look.shade.lamp) },
+      uCap: { value: new Color("#f03e7e") }, uShorts: { value: new Color("#2b0a2c") }, uShoe: { value: new Color("#f7f1e5") }, uLampCol: { value: new Color(look.shade.lamp) },
       uSunDir: { value: new Vector3(0.6, 0.35, -0.7).normalize() },
       uSunCol: { value: new Color() }, uSkyCol: { value: new Color() }, uGroundCol: { value: new Color() }, uRim: { value: new Color() },
     };

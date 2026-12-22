@@ -22,7 +22,7 @@ export const COMMON = /* glsl */ `
     c = mix(c, uTop, smoothstep(.12, .62, e));
     vec3 s = sunAt();
     float az = max(dot(normalize(d.xz + 1e-5), normalize(s.xz)), 0.);
-    // blue turns to pale cream before it turns to orange, so the two never meet as purple
+    // violet turns to pale cream before it turns to orange, so the two never meet as mud
     c = mix(c, uPale, clamp(exp(-e * mix(20., 9., smoothstep(.3, 1.1, uKey))) * pow(az, 5.) * uGlowAmt * .62, 0., 1.));
     c = mix(c, uGlow, clamp(exp(-e * mix(36., 12., smoothstep(.3, 1.1, uKey))) * pow(az, 6.) * uGlowAmt, 0., 1.));
     // long, thin clouds low over the water, lit from below
@@ -108,7 +108,7 @@ export const groundFrag = COMMON + /* glsl */ `
     gl_FragColor = finish(fog(c, vW));
   }`;
 export const seaFrag = COMMON + /* glsl */ `
-  varying vec3 vW; uniform vec3 uSea; uniform float uSeaAmt;
+  varying vec3 vW;
   void main() {
     vec3 v = normalize(vW - cameraPosition);
     float dist = length(vW - cameraPosition);
@@ -118,11 +118,11 @@ export const seaFrag = COMMON + /* glsl */ `
     vec3 n = normalize(vec3((a - .5) * .5 * k, 1., (b - .5) * .55 * k));
     vec3 r = reflect(v, n); r.y = abs(r.y);
     float f = pow(1. - max(dot(-v, n), 0.), 3.);
-    vec3 c = mix(mix(uTop * .6, uSea * (.7 + .6 * a), uSeaAmt), skyColor(r, true), (.5 + .48 * f) * (1. - .82 * uSeaAmt));
+    vec3 c = mix(uTop * .6, skyColor(r, true), .5 + .48 * f);
     vec3 s = sunAt(); s.y = max(s.y, .03);
     float gl = pow(max(dot(normalize(vec3(r.x, r.y * .35, r.z)), normalize(vec3(s.x, s.y * .35, s.z))), 0.), 240.);
     c += mix(uGlow, uDisk, .3) * gl * smoothstep(.42, .62, a) * (.55 + uKey * .8) * 1.5;
-    gl_FragColor = finish(mix(c, uLow, (1. - exp(-dist * .0016)) * (1. - .7 * uSeaAmt)));
+    gl_FragColor = finish(mix(c, uLow, 1. - exp(-dist * .0016)));
   }`;
 
 // ---------------------------------------------------------------- characters

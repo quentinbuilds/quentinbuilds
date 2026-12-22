@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { hackathons } from "@/content/site";
-import { tone } from "@/lib/look";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -10,12 +9,12 @@ import type { Locale } from "@/lib/i18n";
  */
 const W = 30, H = 16, S = 16;
 const HOUSES: { id: string; x: number; y: number; roof: string; icon: string[] }[] = [
-  { id: "hintora", x: 5, y: 1, roof: "#ff5426", icon: ["..###..", ".#####.", "#.###.#", "#######", ".#####.", "..###.."] },
-  { id: "idealab", x: 1, y: 6, roof: "#2b5be0", icon: ["..###..", ".#####.", ".#####.", "..###..", "..###..", "...#..."] },
-  { id: "milo", x: 5, y: 11, roof: "#ff8a3d", icon: [".#####.", "#.#.###", "...##.#", "#.#.###", "#######", ".#...#."] },
-  { id: "h2m", x: 18, y: 5, roof: "#ff5426", icon: ["#######", "#.....#", "#.#.#.#", "#.#.#.#", "#######", "...#..."] },
-  { id: "imessage", x: 18, y: 10, roof: "#2b5be0", icon: [".#####.", "#######", "#.#.#.#", "#######", ".#####.", ".#....."] },
-  { id: "junction", x: 25, y: 2, roof: "#ff8a3d", icon: ["###....", "#.##...", "#..##..", "#...###", "##..#.#", "##....."] },
+  { id: "hintora", x: 5, y: 1, roof: "#f0337d", icon: ["..###..", ".#####.", "#.###.#", "#######", ".#####.", "..###.."] },
+  { id: "idealab", x: 1, y: 6, roof: "#6d1d96", icon: ["..###..", ".#####.", ".#####.", "..###..", "..###..", "...#..."] },
+  { id: "milo", x: 5, y: 11, roof: "#ff9526", icon: [".#####.", "#.#.###", "...##.#", "#.#.###", "#######", ".#...#."] },
+  { id: "h2m", x: 18, y: 5, roof: "#f0337d", icon: ["#######", "#.....#", "#.#.#.#", "#.#.#.#", "#######", "...#..."] },
+  { id: "imessage", x: 18, y: 10, roof: "#6d1d96", icon: [".#####.", "#######", "#.#.#.#", "#######", ".#####.", ".#....."] },
+  { id: "junction", x: 25, y: 2, roof: "#ff9526", icon: ["###....", "#.##...", "#..##..", "#...###", "##..#.#", "##....."] },
 ];
 type P = { x: number; y: number };
 const START: P = { x: 15, y: 9 };
@@ -60,32 +59,32 @@ export default function HackMap({ lang }: { lang: Locale }) {
     el.width = W * S; el.height = H * S;
     const bg = document.createElement("canvas"); bg.width = el.width; bg.height = el.height;
     const b = bg.getContext("2d")!;
-    const R = (k: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string) => { k.fillStyle = tone(col); k.fillRect(x, y, w, h); };
+    const R = (k: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string) => { k.fillStyle = col; k.fillRect(x, y, w, h); };
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const isWater = (x: number, y: number) => (m[y]?.[x] ?? "~") === "~";
     m.forEach((row, y) => row.forEach((t, x) => {
       const X = x * S, Y = y * S, r = seed(x + 3, y + 5);
       if (t === "~") return;
-      if (t === "=") { R(b, X, Y + 2, S, 12, "#b8672f"); for (let i = 0; i < 4; i++) R(b, X + i * 4, Y + 2, 1, 12, "#7d3f1f"); R(b, X, Y + 1, S, 2, "#ffc65c"); R(b, X, Y + 13, S, 2, "#7d3f1f"); return; }
-      R(b, X, Y, S, S, "#ffd890");
-      if (r > 0.5) R(b, X + 3 + r * 8, Y + 4 + r * 5, 2, 1, "#f0b55e");
-      if (t === "p") { R(b, X, Y, S, S, "#fff1d6"); if (r > 0.6) R(b, X + 5, Y + 9, 2, 2, "#f3d9a4"); }
-      if (t === ",") for (const [i, j] of [[2, 4], [8, 2], [11, 9], [4, 10]]) { R(b, X + i, Y + j, 1, 3, "#e08a3a"); R(b, X + i + 2, Y + j + 1, 1, 2, "#e08a3a"); }
-      if (t === "T") { R(b, X + 6, Y + 11, 4, 5, "#6b3a2a"); R(b, X + 2, Y + 3, 12, 9, "#0f348f"); R(b, X + 4, Y, 8, 4, "#0f348f"); R(b, X + 4, Y + 2, 4, 3, "#2b5be0"); R(b, X + 3, Y + 7, 3, 2, "#2b5be0"); }
+      if (t === "=") { R(b, X, Y + 2, S, 12, "#b46540"); for (let i = 0; i < 4; i++) R(b, X + i * 4, Y + 2, 1, 12, "#7d3f20"); R(b, X, Y + 1, S, 2, "#ffd84f"); R(b, X, Y + 13, S, 2, "#7d3f20"); return; }
+      R(b, X, Y, S, S, "#ffdc8f");
+      if (r > 0.5) R(b, X + 3 + r * 8, Y + 4 + r * 5, 2, 1, "#f0c455");
+      if (t === "p") { R(b, X, Y, S, S, "#fff6e6"); if (r > 0.6) R(b, X + 5, Y + 9, 2, 2, "#f3d9a4"); }
+      if (t === ",") for (const [i, j] of [[2, 4], [8, 2], [11, 9], [4, 10]]) { R(b, X + i, Y + j, 1, 3, "#e09032"); R(b, X + i + 2, Y + j + 1, 1, 2, "#e09032"); }
+      if (t === "T") { R(b, X + 6, Y + 11, 4, 5, "#6b3a2a"); R(b, X + 2, Y + 3, 12, 9, "#401e65"); R(b, X + 4, Y, 8, 4, "#401e65"); R(b, X + 4, Y + 2, 4, 3, "#6d1d96"); R(b, X + 3, Y + 7, 3, 2, "#6d1d96"); }
       // foam where land meets water
-      if (isWater(x, y + 1)) { R(b, X, Y + 13, S, 3, "#e08a3a"); }
-      if (isWater(x, y - 1)) R(b, X, Y, S, 1, "#fff1d6");
-      if (isWater(x - 1, y)) R(b, X, Y, 1, S, "#fff1d6");
-      if (isWater(x + 1, y)) R(b, X + 15, Y, 1, S, "#e08a3a");
+      if (isWater(x, y + 1)) { R(b, X, Y + 13, S, 3, "#e09032"); }
+      if (isWater(x, y - 1)) R(b, X, Y, S, 1, "#fff6e6");
+      if (isWater(x - 1, y)) R(b, X, Y, 1, S, "#fff6e6");
+      if (isWater(x + 1, y)) R(b, X + 15, Y, 1, S, "#e09032");
     }));
     for (const h of HOUSES) {
       const X = h.x * S, Y = h.y * S;
-      R(b, X + 2, Y + 15, 44, 17, "#fff8e8"); R(b, X + 2, Y + 15, 44, 2, "#d9b987"); R(b, X + 2, Y + 30, 44, 2, "#0b1a5e");
-      R(b, X, Y, 48, 16, h.roof); R(b, X, Y + 13, 48, 3, "#0b1a5e"); R(b, X + 2, Y, 44, 1, "#fff1d6");
-      R(b, X + 19, Y + 18, 10, 14, "#0b1a5e"); R(b, X + 26, Y + 25, 1, 2, "#ffc65c");
-      for (const q of [6, 34]) { R(b, X + q, Y + 20, 8, 7, "#0b1a5e"); R(b, X + q + 1, Y + 21, 6, 5, "#ffc65c"); }
-      h.icon.forEach((l, j) => [...l].forEach((p, i) => p === "#" && R(b, X + 17 + i * 2, Y + 1 + j * 2, 2, 2, "#fff1d6")));
+      R(b, X + 2, Y + 15, 44, 17, "#fff6ea"); R(b, X + 2, Y + 15, 44, 2, "#d9ba87"); R(b, X + 2, Y + 30, 44, 2, "#2a0a3f");
+      R(b, X, Y, 48, 16, h.roof); R(b, X, Y + 13, 48, 3, "#2a0a3f"); R(b, X + 2, Y, 44, 1, "#fff6e6");
+      R(b, X + 19, Y + 18, 10, 14, "#2a0a3f"); R(b, X + 26, Y + 25, 1, 2, "#ffd84f");
+      for (const q of [6, 34]) { R(b, X + q, Y + 20, 8, 7, "#2a0a3f"); R(b, X + q + 1, Y + 21, 6, 5, "#ffd84f"); }
+      h.icon.forEach((l, j) => [...l].forEach((p, i) => p === "#" && R(b, X + 17 + i * 2, Y + 1 + j * 2, 2, 2, "#fff6e6")));
     }
 
     const p = { ...START }, from = { ...START };
@@ -107,21 +106,21 @@ export default function HackMap({ lang }: { lang: Locale }) {
         if (k) { queue = []; step(...DIR[k]); }
         else if (queue.length) { const n = queue.shift()!, dx = n.x - p.x, dy = n.y - p.y; step(dx, dy, dx ? (dx > 0 ? 3 : 2) : dy > 0 ? 0 : 1); }
       }
-      R(g, 0, 0, el.width, el.height, "#1f52d6");
+      R(g, 0, 0, el.width, el.height, "#6d1d96");
       const w = reduced ? 0 : Math.floor(t / 380);
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (isWater(x, y)) { const q = seed(x, y); if (q > 0.55) R(g, x * S + ((w * 2 + q * 40) % 12), y * S + 4 + ((q * 97) % 8), 5, 1, "#8fb4ff"); }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (isWater(x, y)) { const q = seed(x, y); if (q > 0.55) R(g, x * S + ((w * 2 + q * 40) % 12), y * S + 4 + ((q * 97) % 8), 5, 1, "#d79bf2"); }
       g.drawImage(bg, 0, 0);
-      for (const h of HOUSES) if (now !== h.id) { const bob = reduced ? 0 : Math.round(Math.sin(t / 260 + h.x) * 1.5); R(g, h.x * S + 22, h.y * S - 9 + bob, 4, 5, "#fff1d6"); R(g, h.x * S + 22, h.y * S - 3 + bob, 4, 2, "#fff1d6"); }
+      for (const h of HOUSES) if (now !== h.id) { const bob = reduced ? 0 : Math.round(Math.sin(t / 260 + h.x) * 1.5); R(g, h.x * S + 22, h.y * S - 9 + bob, 4, 5, "#fff6e6"); R(g, h.x * S + 22, h.y * S - 3 + bob, 4, 2, "#fff6e6"); }
       // the walker
       const e = u, X = Math.round((from.x + (p.x - from.x) * e) * S), Y = Math.round((from.y + (p.y - from.y) * e) * S) - 5, f = u < 1 ? (steps + (u > 0.5 ? 1 : 0)) % 2 : 2;
       R(g, X + 3, Y + 18, 10, 2, "rgba(11,26,94,.35)");
-      R(g, X + 4, Y + 15, 3, f === 0 ? 2 : 4, "#0b1a5e"); R(g, X + 9, Y + 15, 3, f === 1 ? 2 : 4, "#0b1a5e");
-      R(g, X + 3, Y + 9, 10, 6, "#fff8e8"); if (dir !== 0) R(g, X + (dir === 3 ? 1 : dir === 2 ? 11 : 4), Y + 9, dir === 1 ? 8 : 4, 6, "#ff8a3d");
-      R(g, X + 3, Y + 3, 10, 7, "#e2a67f"); R(g, X + 2, Y, 12, 4, "#ff5426");
-      if (dir === 0) { R(g, X + 3, Y + 4, 10, 1, "#c33a12"); R(g, X + 5, Y + 6, 2, 2, "#0b1a5e"); R(g, X + 9, Y + 6, 2, 2, "#0b1a5e"); }
+      R(g, X + 4, Y + 15, 3, f === 0 ? 2 : 4, "#2a0a3f"); R(g, X + 9, Y + 15, 3, f === 1 ? 2 : 4, "#2a0a3f");
+      R(g, X + 3, Y + 9, 10, 6, "#fff6ea"); if (dir !== 0) R(g, X + (dir === 3 ? 1 : dir === 2 ? 11 : 4), Y + 9, dir === 1 ? 8 : 4, 6, "#ff9526");
+      R(g, X + 3, Y + 3, 10, 7, "#e2a67f"); R(g, X + 2, Y, 12, 4, "#f0337d");
+      if (dir === 0) { R(g, X + 3, Y + 4, 10, 1, "#ae1e62"); R(g, X + 5, Y + 6, 2, 2, "#2a0a3f"); R(g, X + 9, Y + 6, 2, 2, "#2a0a3f"); }
       if (dir === 1) R(g, X + 3, Y + 4, 10, 4, "#6b3a2a");
-      if (dir === 2) { R(g, X - 1, Y + 3, 5, 1, "#c33a12"); R(g, X + 4, Y + 6, 2, 2, "#0b1a5e"); }
-      if (dir === 3) { R(g, X + 12, Y + 3, 5, 1, "#c33a12"); R(g, X + 10, Y + 6, 2, 2, "#0b1a5e"); }
+      if (dir === 2) { R(g, X - 1, Y + 3, 5, 1, "#ae1e62"); R(g, X + 4, Y + 6, 2, 2, "#2a0a3f"); }
+      if (dir === 3) { R(g, X + 12, Y + 3, 5, 1, "#ae1e62"); R(g, X + 10, Y + 6, 2, 2, "#2a0a3f"); }
     };
     const walk = (to: P) => { held = []; queue = route(m, p, to); if (!queue.length && u === 1) arrive(); };
     go.current = (id) => { const h = HOUSES.find((h) => h.id === id); if (h) walk({ x: h.x + 1, y: h.y + 2 }); };

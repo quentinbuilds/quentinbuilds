@@ -7,7 +7,7 @@ import { Runners, type Crew } from "./runner";
 import { KM, Landscape, STOPS } from "./scene";
 import { matchFrag, paintFrag, quadVert } from "./shaders";
 import { lightAt } from "./time";
-import { look, tone } from "../look";
+import { look } from "../look";
 
 type Shot = { km: number; x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number };
 const shot = (km: number, x: number, y: number, z: number, lx: number, ly: number, lz: number, fov: number): Shot => ({ km, x, y, z, lx, ly, lz, fov });
@@ -55,18 +55,18 @@ function shotAt(list: Shot[], km: number): Shot {
 }
 
 const CREW: Crew = [
-  { x: 0, z: 0, s: 1, o: 0, shirt: "#fff1d6", bag: "#ff7a2c" },
-  { x: -1.5, z: -0.8, s: 1.02, o: 0.31, shirt: "#ff5426", bag: "#0b1a5e" },
-  { x: -2.5, z: 0.35, s: 0.95, o: 0.62, shirt: "#8fb4ff", bag: "#ffc65c" },
-  { x: -3.6, z: -0.6, s: 1.04, o: 0.12, shirt: "#ffc65c", bag: "#2b5be0" },
-  { x: 1.5, z: -0.95, s: 0.97, o: 0.77, shirt: "#2b5be0", bag: "#fff1d6" },
-  { x: -4.6, z: 0.5, s: 0.99, o: 0.45, shirt: "#fff1d6", bag: "#ff5426" },
-  { x: 2.7, z: -0.45, s: 1.0, o: 0.2, shirt: "#ff8a3d", bag: "#0b1a5e" },
-  { x: -5.7, z: -0.4, s: 1.03, o: 0.9, shirt: "#0b1a5e", bag: "#ff8a3d" },
-  { x: -6.6, z: 0.3, s: 0.96, o: 0.55, shirt: "#8fb4ff", bag: "#ff5426" },
-  { x: 3.8, z: -0.9, s: 0.94, o: 0.05, shirt: "#fff1d6", bag: "#ffc65c" },
-  { x: -7.8, z: -0.7, s: 1.0, o: 0.38, shirt: "#ff5426", bag: "#fff1d6" },
-  { x: -8.8, z: 0.2, s: 1.02, o: 0.7, shirt: "#ffc65c", bag: "#0b1a5e" },
+  { x: 0, z: 0, s: 1, o: 0, shirt: "#fff6e6", bag: "#ff8415" },
+  { x: -1.5, z: -0.8, s: 1.02, o: 0.31, shirt: "#f0337d", bag: "#2a0a3f" },
+  { x: -2.5, z: 0.35, s: 0.95, o: 0.62, shirt: "#d79bf2", bag: "#ffd84f" },
+  { x: -3.6, z: -0.6, s: 1.04, o: 0.12, shirt: "#ffd84f", bag: "#6d1d96" },
+  { x: 1.5, z: -0.95, s: 0.97, o: 0.77, shirt: "#6d1d96", bag: "#fff6e6" },
+  { x: -4.6, z: 0.5, s: 0.99, o: 0.45, shirt: "#fff6e6", bag: "#f0337d" },
+  { x: 2.7, z: -0.45, s: 1.0, o: 0.2, shirt: "#ff9526", bag: "#2a0a3f" },
+  { x: -5.7, z: -0.4, s: 1.03, o: 0.9, shirt: "#2a0a3f", bag: "#ff9526" },
+  { x: -6.6, z: 0.3, s: 0.96, o: 0.55, shirt: "#d79bf2", bag: "#f0337d" },
+  { x: 3.8, z: -0.9, s: 0.94, o: 0.05, shirt: "#fff6e6", bag: "#ffd84f" },
+  { x: -7.8, z: -0.7, s: 1.0, o: 0.38, shirt: "#f0337d", bag: "#fff6e6" },
+  { x: -8.8, z: 0.2, s: 1.02, o: 0.7, shirt: "#ffd84f", bag: "#2a0a3f" },
 ];
 
 export type Calm = { x: number; y: number; w: number; h: number; amount: number; color: string };
@@ -90,8 +90,8 @@ export class World {
   private t0 = performance.now(); private last = this.t0; private raf = 0;
   private lens = 0; private lensTo = 0; private mouse = new Vector2(0.5, 0.5);
   private drift = KM * 0.6;
-  private calm: Calm = { x: 0.5, y: 0.5, w: 0.3, h: 0.3, amount: 0, color: "#0b1f78" };
-  private calmNow = new Vector4(0.5, 0.5, 0.3, 0.3); private calmCol = new Color("#0b1f78"); private calmAmt = 0;
+  private calm: Calm = { x: 0.5, y: 0.5, w: 0.3, h: 0.3, amount: 0, color: look.calm[0] };
+  private calmNow = new Vector4(0.5, 0.5, 0.3, 0.3); private calmCol = new Color(look.calm[0]); private calmAmt = 0;
   private introAt = -1;
   running = false;
   /** Set to frame a still picture by hand. */
@@ -137,7 +137,7 @@ export class World {
       uniforms: {
         uWorld: { value: this.world.texture }, uCells: { value: this.cells.texture }, uAtlas: { value: tex }, uGrid: { value: grid },
         uPx: { value: new Vector2(cw, ch) }, uOrigin: { value: new Vector2() }, uTime: { value: 0 }, uIntro: { value: 1 }, uLens: { value: 0 }, uFlat: { value: 0 },
-        uAspect: { value: w / h }, uMouse: { value: this.mouse }, uCalm: { value: this.calmNow }, uCalmCol: { value: new Vector4() }, uIntroA: { value: srgb(look.sky[0].mid) }, uIntroB: { value: srgb(tone("#ff8a3d")) },
+        uAspect: { value: w / h }, uMouse: { value: this.mouse }, uCalm: { value: this.calmNow }, uCalmCol: { value: new Vector4() }, uIntroA: { value: srgb(look.sky[0].mid) }, uIntroB: { value: srgb("#ff9526") },
       },
     });
     // The grid can hang over the canvas edge by part of a cell; scale the quad so cells stay pixel exact.

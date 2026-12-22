@@ -1,16 +1,12 @@
 import { Color, Vector3 } from "three";
-import { look, type Look } from "../look";
+import { look } from "../look";
 
 const cols = ["top", "mid", "low", "cloud", "glow", "sun", "sky", "ground", "rim"] as const;
 const nums = ["glowAmt", "sunY", "lamp", "key", "stars"] as const;
 export type Light = Record<(typeof cols)[number], Color> & Record<(typeof nums)[number], number> & { dir: Vector3 };
 
 type Key = Light & { t: number };
-let of: Look | null = null, parsed: Key[] = [];
-const keys = () => {
-  if (of !== look) { of = look; parsed = look.sky.map((s) => ({ ...s, ...Object.fromEntries(cols.map((c) => [c, new Color(s[c])])) })) as unknown as Key[]; }
-  return parsed;
-};
+const parsed = look.sky.map((s) => ({ ...s, ...Object.fromEntries(cols.map((c) => [c, new Color(s[c])])) })) as unknown as Key[];
 
 export function makeLight(): Light {
   const o = { dir: new Vector3() } as Light;
@@ -21,7 +17,6 @@ export function makeLight(): Light {
 
 /** Sky and light from the start (0) to the finish (1). The whole site takes its light from here. */
 export function lightAt(t: number, o: Light) {
-  const parsed = keys();
   t = Math.min(1, Math.max(0, t));
   let i = 0;
   while (i < parsed.length - 2 && parsed[i + 1].t < t) i++;

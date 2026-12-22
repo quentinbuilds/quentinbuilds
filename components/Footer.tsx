@@ -2,7 +2,7 @@ import Link from "next/link";
 import { links, ui } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
 
-export default function Footer({ lang, ground = "ink" }: { lang: Locale; ground?: "ink" | "cream" | "orange" | "blue" }) {
+export default function Footer({ lang, ground = "ink" }: { lang: Locale; ground?: "ink" | "cream" | "orange" | "violet" }) {
   return (
     <footer className="foot over" data-ground={ground}>
       <p className="foot__out">{ui.out[lang]}</p>

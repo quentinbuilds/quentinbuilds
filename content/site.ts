@@ -388,8 +388,8 @@ export const book = {
 export const meta = {
   home: { en: "QuentinAI", sv: "QuentinAI", de: "QuentinAI" } as T,
   description: {
-    en: "Quentin Feinäugle runs the content agency Viralense, co-founded Paradeq and builds at hackathons. Run 5 km through his work, from blue hour to sunrise.",
-    sv: "Quentin Feinäugle driver contentbyrån Viralense, är medgrundare till Paradeq och bygger på hackathon. Spring 5 km genom hans arbete, från blå timme till soluppgång.",
-    de: "Quentin Feinäugle leitet die Content-Agentur Viralense, hat Paradeq mitgegründet und baut auf Hackathons. Ein 5-km-Lauf durch seine Arbeit, von der blauen Stunde bis zum Sonnenaufgang.",
+    en: "Quentin Feinäugle runs the content agency Viralense, co-founded Paradeq and builds at hackathons. Run 5 km through his work, from night to sunrise.",
+    sv: "Quentin Feinäugle driver contentbyrån Viralense, är medgrundare till Paradeq och bygger på hackathon. Spring 5 km genom hans arbete, från natt till soluppgång.",
+    de: "Quentin Feinäugle leitet die Content-Agentur Viralense, hat Paradeq mitgegründet und baut auf Hackathons. Ein 5-km-Lauf durch seine Arbeit, von der Nacht bis zum Sonnenaufgang.",
   } as T,
 };
