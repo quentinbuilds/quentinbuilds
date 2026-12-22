@@ -2,6 +2,7 @@ import {
   BufferAttribute, DataTexture, FloatType, InstancedBufferAttribute, InstancedBufferGeometry,
   Mesh, NearestFilter, RGBAFormat, ShaderMaterial, Vector3, Vector4, Color, type IUniform,
 } from "three";
+import { look, tone } from "../look";
 import { BONES, makeBones, pose } from "./pose";
 import { RUNNER_MESH } from "./runner-mesh";
 
@@ -72,7 +73,7 @@ const vert = /* glsl */ `
 
 const frag = /* glsl */ `
   precision highp float;
-  uniform vec3 uSunDir, uSunCol, uSkyCol, uGroundCol, uRim;
+  uniform vec3 uCap, uShorts, uShoe, uLampCol, uSunDir, uSunCol, uSkyCol, uGroundCol, uRim;
   uniform float uFade, uLamp;
   varying vec3 vN; varying vec3 vW; varying float vMat; varying vec3 vShirt; varying vec3 vBag; varying vec3 vB;
   vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
@@ -80,13 +81,13 @@ const frag = /* glsl */ `
     int m = int(vMat + .5);
     vec3 c = lin(vec3(.86, .60, .46));
     if (m == 1) { c = vShirt; }
-    if (m == 2) c = lin(vec3(.07, .11, .30));
-    if (m == 3) c = lin(vec3(.97, .93, .84));
-    if (m == 4) c = lin(vec3(1., .36, .14));
+    if (m == 2) c = uShorts;
+    if (m == 3) c = uShoe;
+    if (m == 4) c = uCap;
     if (m == 5) c = vBag;
-    if (m == 6) c = lin(vec3(.97, .93, .84));
-    if (m == 7) c = lin(vec3(1., .36, .14));
-    if (m == 8) c = lin(vec3(.07, .11, .30));
+    if (m == 6) c = uShoe;
+    if (m == 7) c = uCap;
+    if (m == 8) c = uShorts;
     // a reflective band across the bag, as on the real thing
     if (m == 5 && abs(vB.y - 1.33) < .014) c = lin(vec3(1., .95, .85)) * 1.25;
     vec3 N = normalize(vN), V = normalize(cameraPosition - vW);
@@ -96,7 +97,7 @@ const frag = /* glsl */ `
     float key = smoothstep(-.12, .75, d);
     float fill = max(dot(N, normalize(vec3(.35, .5, .8))), 0.);
     vec3 l = vec3(mod(vW.x + 6., 12.) - 6., vW.y - 4.7, vW.z + 2.3);
-    vec3 lamp = vec3(1., .5, .16) * uLamp * 5.6 / (1. + dot(l, l) * .16) * max(dot(N, -normalize(l)) * .8 + .2, 0.);
+    vec3 lamp = uLampCol * uLamp * 5.6 / (1. + dot(l, l) * .16) * max(dot(N, -normalize(l)) * .8 + .2, 0.);
     float rim = (m == 2 ? .12 : 1.) * pow(1. - max(dot(N, V), 0.), 3.2) * smoothstep(-.5, .5, d + .25);
     vec3 col = c * (vec3(.2, .15, .13) + amb + uSunCol * key + uSkyCol * fill * .6 + lamp) + uRim * rim * .85;
     gl_FragColor = vec4(pow(col, vec3(1. / 2.2)), 1.) * uFade;
@@ -125,7 +126,7 @@ export class Runners {
     this.inst = new InstancedBufferAttribute(new Float32Array(n * 4), 4);
     const col = (k: "shirt" | "bag") => {
       const a = new Float32Array(n * 3), c = new Color();
-      crew.forEach((r, i) => c.set(r[k]).toArray(a, i * 3)); // Color converts to linear
+      crew.forEach((r, i) => c.set(tone(r[k])).toArray(a, i * 3)); // Color converts to linear
       return new InstancedBufferAttribute(a, 3);
     };
     g.setAttribute("iPos", this.inst);
@@ -134,6 +135,7 @@ export class Runners {
     g.instanceCount = 1;
     this.uniforms = {
       uPose: { value: this.pose.tex }, uPhase: { value: 0 }, uFade: { value: 1 }, uLamp: { value: 0 },
+      uCap: { value: new Color(tone("#ff5c24")) }, uShorts: { value: new Color(tone("#121c4d")) }, uShoe: { value: new Color(tone("#f7edd6")) }, uLampCol: { value: new Color(look.shade.lamp) },
       uSunDir: { value: new Vector3(0.6, 0.35, -0.7).normalize() },
       uSunCol: { value: new Color() }, uSkyCol: { value: new Color() }, uGroundCol: { value: new Color() }, uRim: { value: new Color() },
     };

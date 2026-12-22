@@ -1,6 +1,8 @@
 import { BufferAttribute, BufferGeometry, Color, Euler, Matrix4, Quaternion, Vector3 } from "three";
 import { BoxGeometry, CylinderGeometry, IcosahedronGeometry, SphereGeometry, TorusGeometry, PlaneGeometry } from "three";
 
+import { tone } from "../look";
+
 type V3 = [number, number, number];
 type Opt = { at?: V3; rot?: V3; scale?: V3; glow?: number };
 
@@ -16,7 +18,7 @@ export class Kit {
     const m = new Matrix4().compose(new Vector3(...at), new Quaternion().setFromEuler(new Euler(...rot)), new Vector3(...scale)).premultiply(this.base);
     const h = g.clone().applyMatrix4(m);
     const P = h.getAttribute("position"), N = h.getAttribute("normal"), k = this.p.length / 3;
-    const col = new Color(color);
+    const col = new Color(tone(color));
     for (let q = 0; q < P.count; q++) {
       this.p.push(P.getX(q), P.getY(q), P.getZ(q)); this.n.push(N.getX(q), N.getY(q), N.getZ(q));
       this.c.push(col.r, col.g, col.b); this.e.push(glow);

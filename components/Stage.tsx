@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { look } from "@/lib/look";
 import { stage } from "@/lib/stage";
 import type { World } from "@/lib/world/world";
 
@@ -24,7 +25,7 @@ export default function Stage() {
 
     (async () => {
       try {
-        const [{ World: W }] = await Promise.all([import("@/lib/world/world"), document.fonts?.load("900 100px Anybody").catch(() => {})]);
+        const [{ World: W }] = await Promise.all([import("@/lib/world/world"), document.fonts?.load(`900 100px ${look.font}`).catch(() => {})]);
         if (dead) return;
         world = new W({ back: back.current!, front: front.current!, reduced, onFrame: (f) => stage.frames.forEach((s) => s(f)) });
       } catch { setFailed(true); return; }

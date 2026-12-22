@@ -1,3 +1,4 @@
+import { look } from "@/lib/look";
 import type { Calm } from "@/lib/world/world";
 
 /**
@@ -6,10 +7,10 @@ import type { Calm } from "@/lib/world/world";
  */
 export type Tone = "night" | "day";
 type State = { km: number; calm: Calm; tone: Tone; covered: boolean };
-const NONE: Calm = { x: 0.25, y: 0.5, w: 0.3, h: 0.3, amount: 0, color: "#061457" };
+const NONE: Calm = { x: 0.25, y: 0.5, w: 0.3, h: 0.3, amount: 0, color: "#081a6b" };
 
 export const stage = {
-  state: { km: -0.1, calm: NONE, tone: "night", covered: false } as State,
+  state: { km: -0.1, calm: NONE, tone: look.dawn < 0 ? "day" : "night", covered: false } as State,
   subs: new Set<(s: State) => void>(),
   frames: new Set<(f: { km: number; speed: number }) => void>(),
   set(p: Partial<State>) { Object.assign(this.state, p); this.subs.forEach((f) => f(this.state)); },
@@ -17,10 +18,9 @@ export const stage = {
 };
 
 /** From this kilometre on the sky is bright, and text turns from cream to ink. */
-export const DAWN = 3.72;
-export const toneAt = (km: number): Tone => (km >= DAWN ? "day" : "night");
+export const toneAt = (km: number): Tone => (km >= look.dawn ? "day" : "night");
 /** Colour the picture settles into behind text. */
-export const calmColor = (km: number) => (km < 1.6 ? "#081a6b" : km < 2.9 ? "#0f348f" : km < DAWN ? "#154596" : km < 4.8 ? "#dcedfa" : "#fff1d3");
+export const calmColor = (km: number) => look.calm[km < 1.6 ? 0 : km < 2.9 ? 1 : km < 3.72 ? 2 : km < 4.8 ? 3 : 4];
 
 /** Measures an element and turns it into a calm area, in fractions of the window. */
 export function calmFrom(el: HTMLElement | null, km: number, amount = 1): Calm {

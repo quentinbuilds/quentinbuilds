@@ -6,6 +6,7 @@ import { Kit, seeded } from "./build";
 import { brokemon, companion, lettering, reel, SLIDE, slides, type Screen } from "./screens";
 import { COMMON, groundFrag, planeVert, screenFrag, screenVert, seaFrag, skyFrag, skyVert, solidFrag, solidVert } from "./shaders";
 import { makeLight, type Light } from "./time";
+import { look, tone } from "../look";
 void COMMON; void LinearFilter; void CanvasTexture;
 
 /** One kilometre of the route, in world units. */
@@ -37,6 +38,8 @@ export class Landscape {
       uTop: { value: L.top }, uCloud: { value: L.cloud }, uMid: { value: L.mid }, uLow: { value: L.low }, uGlow: { value: L.glow }, uSun: { value: L.sun },
       uSky: { value: L.sky }, uGround: { value: L.ground }, uDir: { value: L.dir }, uGlowAmt: { value: 0 }, uSunY: { value: 0 },
       uLamp: { value: 0 }, uKey: { value: 0 }, uStars: { value: 0 }, uTime: { value: 0 }, uDrift: { value: 0 },
+      ...Object.fromEntries((["pale", "disk", "lamp", "grassA", "grassB", "sand", "tar"] as const).map((k) => [`u${k[0].toUpperCase()}${k.slice(1)}${k === "lamp" ? "Col" : ""}`, { value: new Color(look.shade[k]) }])),
+      uSea: { value: new Color(look.shade.sea ?? "#000") }, uSeaAmt: { value: look.shade.sea ? 1 : 0 },
       uInvView: { value: null }, uInvProj: { value: null },
     };
     this.solid = this.mat(solidVert, solidFrag);
@@ -277,7 +280,7 @@ export class Landscape {
     const near = (m: Vector3 | number) => Math.abs((typeof m === "number" ? m : m.x) - camera.position.x) < 46;
     this.belt.forEach((p) => (p.visible = near(STOPS.hackathons * KM))); this.smoke.forEach((p) => (p.visible = near(STOPS.kilometer * KM)));
     this.screens.forEach(({ s, mesh }) => { mesh.getWorldPosition(tmp); if (near(tmp)) s.tick(t); });
-    if (near(STOPS.paradeq * KM)) (this.phones.uniforms.uPh.value as Color).set(SLIDE[Math.floor(t / 3) % 4] === INK ? GOLD : SLIDE[Math.floor(t / 3) % 4]);
+    if (near(STOPS.paradeq * KM)) (this.phones.uniforms.uPh.value as Color).set(tone(SLIDE[Math.floor(t / 3) % 4] === INK ? GOLD : SLIDE[Math.floor(t / 3) % 4]));
     if (near(STOPS.kilometer * KM)) this.smoke.forEach((s) => {
       const k = (t * 0.22 + s.userData.i / 5) % 1;
       s.position.set(s.userData.x + k * k * 3.4, 5.6 + k * 4.2, -11.8); s.scale.setScalar(0.35 + k * 1.5 * (1 - k * 0.6));

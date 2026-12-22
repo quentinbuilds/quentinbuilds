@@ -7,6 +7,7 @@ import { Runners, type Crew } from "./runner";
 import { KM, Landscape, STOPS } from "./scene";
 import { matchFrag, paintFrag, quadVert } from "./shaders";
 import { lightAt } from "./time";
+import { look, tone } from "../look";
 
 type Shot = { km: number; x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number };
 const shot = (km: number, x: number, y: number, z: number, lx: number, ly: number, lz: number, fov: number): Shot => ({ km, x, y, z, lx, ly, lz, fov });
@@ -136,7 +137,7 @@ export class World {
       uniforms: {
         uWorld: { value: this.world.texture }, uCells: { value: this.cells.texture }, uAtlas: { value: tex }, uGrid: { value: grid },
         uPx: { value: new Vector2(cw, ch) }, uOrigin: { value: new Vector2() }, uTime: { value: 0 }, uIntro: { value: 1 }, uLens: { value: 0 }, uFlat: { value: 0 },
-        uAspect: { value: w / h }, uMouse: { value: this.mouse }, uCalm: { value: this.calmNow }, uCalmCol: { value: new Vector4() },
+        uAspect: { value: w / h }, uMouse: { value: this.mouse }, uCalm: { value: this.calmNow }, uCalmCol: { value: new Vector4() }, uIntroA: { value: srgb(look.sky[0].mid) }, uIntroB: { value: srgb(tone("#ff8a3d")) },
       },
     });
     // The grid can hang over the canvas edge by part of a cell; scale the quad so cells stay pixel exact.
@@ -231,3 +232,5 @@ export class World {
   }
 }
 const col = new Color(), colS = new Color();
+/** A colour as the display values the paint pass works in. */
+const srgb = (h: string) => new Color(h).convertLinearToSRGB();

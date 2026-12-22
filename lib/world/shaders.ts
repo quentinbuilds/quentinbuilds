@@ -1,7 +1,7 @@
 /** Shared GLSL: one sky, one light model, so ground, water, landmarks and runner all agree. */
 export const COMMON = /* glsl */ `
   precision highp float;
-  uniform vec3 uCloud, uTop, uMid, uLow, uGlow, uSun, uSky, uGround, uDir;
+  uniform vec3 uPale, uDisk, uLampCol, uCloud, uTop, uMid, uLow, uGlow, uSun, uSky, uGround, uDir;
   uniform float uGlowAmt, uSunY, uLamp, uKey, uStars, uTime, uDrift;
   float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float noise(vec2 p) {
@@ -23,7 +23,7 @@ export const COMMON = /* glsl */ `
     vec3 s = sunAt();
     float az = max(dot(normalize(d.xz + 1e-5), normalize(s.xz)), 0.);
     // blue turns to pale cream before it turns to orange, so the two never meet as purple
-    c = mix(c, vec3(1., .80, .52), clamp(exp(-e * mix(20., 9., smoothstep(.3, 1.1, uKey))) * pow(az, 5.) * uGlowAmt * .62, 0., 1.));
+    c = mix(c, uPale, clamp(exp(-e * mix(20., 9., smoothstep(.3, 1.1, uKey))) * pow(az, 5.) * uGlowAmt * .62, 0., 1.));
     c = mix(c, uGlow, clamp(exp(-e * mix(36., 12., smoothstep(.3, 1.1, uKey))) * pow(az, 6.) * uGlowAmt, 0., 1.));
     // long, thin clouds low over the water, lit from below
     float a = atan(d.x, -d.z);
@@ -32,7 +32,7 @@ export const COMMON = /* glsl */ `
     c = mix(c, mix(uCloud, uGlow * 1.05, exp(-e * mix(24., 9., smoothstep(.3, 1.1, uKey))) * pow(az, 3.)), smoothstep(.54, .78, cl) * band * .75);
     if (!reflected) {
       float sd = distance(d, s);
-      c = mix(c, vec3(1., .93, .74), smoothstep(.075, .068, sd));
+      c = mix(c, uDisk, smoothstep(.075, .068, sd));
       c += uGlow * exp(-sd * 6.) * .35 * smoothstep(-.1, .06, uSunY);
       vec2 g = floor(vec2(a * 130., d.y * 130.));
       c += vec3(1., .96, .85) * step(.9965, hash(g)) * uStars * smoothstep(.2, .5, e) * (.5 + .5 * sin(uTime * 2. + hash(g + 4.) * 40.));
@@ -42,7 +42,7 @@ export const COMMON = /* glsl */ `
   vec3 lampLight(vec3 w, vec3 n) {
     vec3 l = vec3(mod(w.x + 6., 12.) - 6., w.y - 4.7, w.z + 2.3);
     float d2 = dot(l, l);
-    return vec3(1., .47, .12) * uLamp * 6.4 / (1. + d2 * .16) * max(dot(n, -normalize(l)) * .85 + .15, 0.) * step(0., 4.9 - w.y);
+    return uLampCol * uLamp * 6.4 / (1. + d2 * .16) * max(dot(n, -normalize(l)) * .85 + .15, 0.) * step(0., 4.9 - w.y);
   }
   vec3 shade(vec3 c, vec3 n, vec3 w) {
     vec3 amb = mix(uGround, uSky, n.y * .5 + .5) * .95;
@@ -86,16 +86,16 @@ export const planeVert = /* glsl */ `
   varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 export const groundFrag = COMMON + /* glsl */ `
   varying vec3 vW;
-  uniform vec4 uFeet[12];
+  uniform vec4 uFeet[12]; uniform vec3 uGrassA, uGrassB, uSand, uTar;
   void main() {
     vec2 p = vW.xz;
     float shore = -7.4 + 1.9 * tile(vec2(p.x / 12., 3.), 4.) + .6 * tile(p / 1.2, 40.);
     if (p.y < shore) discard;
     float n = tile(p * vec2(.9375, 1.6), 45.), m = tile(p * vec2(1. / 6., .3), 8.) * .6 + tile(p * vec2(1. / 3., .62) + vec2(0., 5.), 16.) * .4;
-    vec3 grass = mix(vec3(.05, .13, .13), vec3(.22, .30, .12), m) * (.65 + .7 * n);
-    grass = mix(grass, vec3(.46, .36, .20), smoothstep(shore + 2.2, shore + .5, p.y));
+    vec3 grass = mix(uGrassA, uGrassB, m) * (.65 + .7 * n);
+    grass = mix(grass, uSand, smoothstep(shore + 2.2, shore + .5, p.y));
     float road = smoothstep(1.78, 1.70, abs(p.y + .1));
-    vec3 tar = vec3(.115, .125, .175) * (.88 + .24 * tile(p * 9., 432.));
+    vec3 tar = uTar * (.88 + .24 * tile(p * 9., 432.));
     float edge = smoothstep(.055, .03, abs(abs(p.y + .1) - 1.52));
     float dash = smoothstep(.06, .035, abs(p.y + 1.02)) * step(.5, fract(p.x / 3.));
     tar = mix(tar, vec3(.95, .86, .68), max(edge, dash) * .9);
@@ -108,7 +108,7 @@ export const groundFrag = COMMON + /* glsl */ `
     gl_FragColor = finish(fog(c, vW));
   }`;
 export const seaFrag = COMMON + /* glsl */ `
-  varying vec3 vW;
+  varying vec3 vW; uniform vec3 uSea; uniform float uSeaAmt;
   void main() {
     vec3 v = normalize(vW - cameraPosition);
     float dist = length(vW - cameraPosition);
@@ -118,11 +118,11 @@ export const seaFrag = COMMON + /* glsl */ `
     vec3 n = normalize(vec3((a - .5) * .5 * k, 1., (b - .5) * .55 * k));
     vec3 r = reflect(v, n); r.y = abs(r.y);
     float f = pow(1. - max(dot(-v, n), 0.), 3.);
-    vec3 c = mix(uTop * .6, skyColor(r, true), .5 + .48 * f);
+    vec3 c = mix(mix(uTop * .6, uSea * (.7 + .6 * a), uSeaAmt), skyColor(r, true), (.5 + .48 * f) * (1. - .82 * uSeaAmt));
     vec3 s = sunAt(); s.y = max(s.y, .03);
     float gl = pow(max(dot(normalize(vec3(r.x, r.y * .35, r.z)), normalize(vec3(s.x, s.y * .35, s.z))), 0.), 240.);
-    c += mix(uGlow, vec3(1., .92, .7), .3) * gl * smoothstep(.42, .62, a) * (.55 + uKey * .8) * 1.5;
-    gl_FragColor = finish(mix(c, uLow, 1. - exp(-dist * .0016)));
+    c += mix(uGlow, uDisk, .3) * gl * smoothstep(.42, .62, a) * (.55 + uKey * .8) * 1.5;
+    gl_FragColor = finish(mix(c, uLow, (1. - exp(-dist * .0016)) * (1. - .7 * uSeaAmt)));
   }`;
 
 // ---------------------------------------------------------------- characters
@@ -157,6 +157,7 @@ export const paintFrag = (count: number) => /* glsl */ `
   uniform sampler2D uWorld, uCells, uAtlas;
   uniform vec2 uGrid, uPx, uOrigin; uniform float uTime, uIntro, uLens, uAspect, uFlat;
   uniform vec2 uMouse; uniform vec4 uCalm; uniform vec4 uCalmCol;
+  uniform vec3 uIntroA, uIntroB;
   varying vec2 vUv;
   float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   void main() {
@@ -190,7 +191,7 @@ export const paintFrag = (count: number) => /* glsl */ `
     float on = smoothstep(0., .02, w);
     float hot = on * (1. - smoothstep(0., .22, w));
     float ink2 = texture2D(uAtlas, vec2((floor(hash(c + tick) * ${count}.) + f.x) / ${count}., f.y)).r;
-    a = mix(vec3(.043, .122, .47), a, on);
-    a = mix(a, mix(vec3(.043, .122, .47), vec3(1., .54, .24), ink2), hot);
+    a = mix(uIntroA, a, on);
+    a = mix(a, mix(uIntroA, uIntroB, ink2), hot);
     gl_FragColor = vec4(a, 1.);
   }`;

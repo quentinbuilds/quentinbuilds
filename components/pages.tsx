@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { about, book, hackathons, links, playbook, ui, work } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
+import { look } from "@/lib/look";
 import Booking from "./Booking";
 import Footer from "./Footer";
 import HackMap from "./HackMap";
@@ -27,7 +28,7 @@ export function WorkPage({ lang }: P) {
         <Head km={1} title={work.title[lang]} lead={work.lead[lang]} />
         {work.projects.map((p, i) => (
           <article key={p.id} id={p.id} className="project over" data-ground={grounds[i]}>
-            <img src={`/stops/${p.id}.jpg`} alt="" width={1200} height={1200} loading="lazy" />
+            <img src={`/stops/${look.id === "bluehour" ? "" : `${look.id}/`}${p.id}.jpg`} alt="" width={1200} height={1200} loading="lazy" />
             <div className="project__text">
               <h2>{p.name}</h2>
               <p className="project__pitch">{p.pitch[lang]}</p>

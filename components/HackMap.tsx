@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { hackathons } from "@/content/site";
+import { tone } from "@/lib/look";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -59,7 +60,7 @@ export default function HackMap({ lang }: { lang: Locale }) {
     el.width = W * S; el.height = H * S;
     const bg = document.createElement("canvas"); bg.width = el.width; bg.height = el.height;
     const b = bg.getContext("2d")!;
-    const R = (k: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string) => { k.fillStyle = col; k.fillRect(x, y, w, h); };
+    const R = (k: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string) => { k.fillStyle = tone(col); k.fillRect(x, y, w, h); };
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const isWater = (x: number, y: number) => (m[y]?.[x] ?? "~") === "~";

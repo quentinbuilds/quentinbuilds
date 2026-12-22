@@ -1,4 +1,5 @@
 import { CanvasTexture, LinearFilter } from "three";
+import { look, tone } from "../look";
 
 /** The glowing screens along the route. Each one is a small canvas that redraws a few times a second. */
 type G = CanvasRenderingContext2D;
@@ -21,14 +22,14 @@ function screen(w: number, h: number, draw: (g: G, t: number) => void) {
   };
 }
 export type Screen = ReturnType<typeof screen>;
-const disc = (g: G, x: number, y: number, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-const rect = (g: G, x: number, y: number, w: number, h: number, c: string) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+const disc = (g: G, x: number, y: number, r: number, c: string) => { g.fillStyle = tone(c); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const rect = (g: G, x: number, y: number, w: number, h: number, c: string) => { g.fillStyle = tone(c); g.fillRect(x, y, w, h); };
 
 /** Viralense: a reel that keeps cutting, with the view count climbing. */
 export const reel = () => screen(108, 192, (g, t) => {
   const cut = Math.floor(t / 1.1) % 5, u = (t / 1.1) % 1;
   if (cut === 0) { rect(g, 0, 0, 108, 192, ORANGE); disc(g, 54, 84 - u * 10, 34, CREAM); rect(g, 0, 122, 108, 70, INK); }
-  if (cut === 1) { rect(g, 0, 0, 108, 192, SKY); rect(g, 20 + u * 6, 60, 60, 46, CREAM); g.strokeStyle = CREAM; g.lineWidth = 8; g.beginPath(); g.arc(82 + u * 6, 82, 14, -1.5, 1.6); g.stroke(); rect(g, 0, 118, 108, 74, RED); }
+  if (cut === 1) { rect(g, 0, 0, 108, 192, SKY); rect(g, 20 + u * 6, 60, 60, 46, CREAM); g.strokeStyle = tone(CREAM); g.lineWidth = 8; g.beginPath(); g.arc(82 + u * 6, 82, 14, -1.5, 1.6); g.stroke(); rect(g, 0, 118, 108, 74, RED); }
   if (cut === 2) { rect(g, 0, 0, 108, 192, INK); g.translate(54, 90); g.scale(1 + u * 0.25, 1 + u * 0.25); disc(g, 0, -26, 17, GOLD); rect(g, -24, -6, 48, 70, ORANGE); }
   if (cut === 3) { rect(g, 0, 0, 108, 192, GOLD); for (let i = 0; i < 5; i++) rect(g, 12 + i * 18, 130 - i * 18 * (0.4 + u * 0.6), 12, 192, i === 4 ? RED : INK); }
   if (cut === 4) { rect(g, 0, 0, 108, 192, BLUE); for (let i = 0; i < 7; i++) disc(g, 15 + ((i * 41) % 90), 150 - ((u * 90 + i * 26) % 150), 8, i % 2 ? CREAM : RED); }
@@ -36,7 +37,7 @@ export const reel = () => screen(108, 192, (g, t) => {
   // progress and view count
   rect(g, 8, 8, 92, 5, "rgba(255,255,255,.35)"); rect(g, 8, 8, 92 * ((t / 5.5) % 1), 5, CREAM);
   rect(g, 8, 160, 62, 22, INK);
-  g.fillStyle = CREAM; g.font = "900 19px sans-serif"; g.textBaseline = "middle"; g.textAlign = "left";
+  g.fillStyle = tone(CREAM); g.font = "900 19px sans-serif"; g.textBaseline = "middle"; g.textAlign = "left";
   const v = Math.min(2.1, 0.2 + ((t * 0.16) % 2.2));
   g.fillText(`${v.toFixed(1)}M`, 13, 172);
 });
@@ -49,8 +50,8 @@ export const slides = () => screen(224, 126, (g, t) => {
   rect(g, 0, 0, 224, 126, SLIDE[n]);
   if (n === 0) QR.forEach((r, y) => [...r].forEach((c, x) => c === "1" && rect(g, 60 + x * 5.5, 11 + y * 5.5, 5.6, 5.6, INK)));
   if (n === 1) [0.35, 0.5, 0.42, 0.7, 0.95].forEach((v, i) => rect(g, 34 + i * 34, 108 - 84 * v * u, 24, 84 * v * u, i === 4 ? ORANGE : CREAM));
-  if (n === 2) { g.lineWidth = 26; [[-1.57, 0.9, INK], [0.9, 2.6, CREAM], [2.6, 4.71, RED]].forEach(([a, b, c]) => { g.strokeStyle = c as string; g.beginPath(); g.arc(112, 63, 36, a as number, (a as number) + ((b as number) - (a as number)) * u); g.stroke(); }); }
-  if (n === 3) { g.strokeStyle = GOLD; g.lineWidth = 9; g.beginPath(); [[20, 104], [62, 82], [100, 90], [146, 48], [200, 18]].slice(0, 2 + Math.ceil(u * 3)).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); }
+  if (n === 2) { g.lineWidth = 26; [[-1.57, 0.9, INK], [0.9, 2.6, CREAM], [2.6, 4.71, RED]].forEach(([a, b, c]) => { g.strokeStyle = tone(c as string); g.beginPath(); g.arc(112, 63, 36, a as number, (a as number) + ((b as number) - (a as number)) * u); g.stroke(); }); }
+  if (n === 3) { g.strokeStyle = tone(GOLD); g.lineWidth = 9; g.beginPath(); [[20, 104], [62, 82], [100, 90], [146, 48], [200, 18]].slice(0, 2 + Math.ceil(u * 3)).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); }
 });
 
 /** Brokémon's little world on the giant handheld. */
@@ -91,8 +92,8 @@ export function lettering(text: string, w: number, h: number, ink: string, paper
     const g = c.getContext("2d")!;
     g.clearRect(0, 0, w, h);
     if (paper) rect(g, 0, 0, w, h, paper);
-    g.fillStyle = ink; g.textAlign = "center"; g.textBaseline = "alphabetic";
-    g.font = `900 100px Anybody, sans-serif`;
+    g.fillStyle = tone(ink); g.textAlign = "center"; g.textBaseline = "alphabetic";
+    g.font = `900 100px ${look.font}, sans-serif`;
     c.style.fontStretch = `${stretch}%`;
     const m = g.measureText(text), th = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
     const k = Math.min((w * 0.9) / m.width, (h * (paper ? 0.62 : 0.96)) / th);
@@ -101,6 +102,6 @@ export function lettering(text: string, w: number, h: number, ink: string, paper
     tex.needsUpdate = true;
   };
   draw();
-  document.fonts?.load("900 100px Anybody").then(draw, () => {});
+  document.fonts?.load(`900 100px ${look.font}`).then(draw, () => {});
   return tex;
 }
