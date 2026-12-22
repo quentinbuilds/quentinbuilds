@@ -1,22 +1,9 @@
-import SubPage, { resolveLang } from "@/components/SubPage";
-import { HackathonsSection } from "@/components/sections";
-import { locales, t } from "@/lib/i18n";
-import { pages } from "@/content/site";
+import { HackathonsPage } from "@/components/pages";
+import { hackathons } from "@/content/site";
+import { getLang, metadataFor, type Params } from "@/lib/page";
 
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
+export const generateMetadata = metadataFor("/hackathons", hackathons.title, hackathons.lead);
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const lang = await resolveLang(params);
-  return { title: `${t(pages.hackathons.title, lang)} · Mr.Q` };
-}
-
-export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
-  const lang = await resolveLang(params);
-  return (
-    <SubPage lang={lang} page="hackathons">
-      <HackathonsSection lang={lang} hideHead />
-    </SubPage>
-  );
+export default async function Page({ params }: Params) {
+  return <HackathonsPage lang={await getLang(params)} />;
 }
