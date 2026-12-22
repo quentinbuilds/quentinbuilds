@@ -352,7 +352,7 @@ export const about = {
     { y: { en: "Now", sv: "Nu", de: "Jetzt" } as T, n: { en: "Lund University", sv: "Lunds universitet", de: "Universität Lund" } as T, b: { en: "BSc in International Business.", sv: "Kandidatprogram i International Business.", de: "BSc in International Business." } as T },
   ],
   photosTitle: { en: "I also take photos", sv: "Jag fotograferar också", de: "Ich fotografiere auch" } as T,
-  photosBody: { en: "Available light, mostly around blue hour. These are from my photography site.", sv: "Befintligt ljus, oftast runt den blå timmen. De här kommer från min fotosajt.", de: "Vorhandenes Licht, meist um die blaue Stunde. Diese hier sind von meiner Foto-Website." } as T,
+  photosBody: { en: "Available light, wherever I happen to be. These are from my photography site.", sv: "Befintligt ljus, var jag än råkar vara. De här kommer från min fotosajt.", de: "Vorhandenes Licht, wo ich gerade bin. Die Bilder sind von meiner Foto-Seite." } as T,
   photosCta: { en: "See them on shotbyquentin.com", sv: "Se dem på shotbyquentin.com", de: "Auf shotbyquentin.com ansehen" } as T,
   /** Put a file named after the id in public/photos (for example refuel.jpg) and it appears here. */
   photos: [
