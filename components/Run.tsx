@@ -82,7 +82,7 @@ export default function Run({ lang }: { lang: Locale }) {
     <main id="main" ref={root} className="run">
       <section className="leg leg--start" data-km={START}>
         <div className="leg__hold">
-          <h1 ref={title} className="mega"><span>Quentin</span> <span>builds</span></h1>
+          <h1 ref={title} className="mega"><span>Quentin</span><span>AI</span></h1>
           <div data-panel className="hero">
             <p className="hero__line" data-calm>{home.line[lang]}</p>
             <p className="hero__go">

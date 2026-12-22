@@ -386,7 +386,7 @@ export const book = {
 };
 
 export const meta = {
-  home: { en: "Quentin builds", sv: "Quentin builds", de: "Quentin builds" } as T,
+  home: { en: "QuentinAI", sv: "QuentinAI", de: "QuentinAI" } as T,
   description: {
     en: "Quentin Feinäugle runs the content agency Viralense, co-founded Paradeq and builds at hackathons. Run 5 km through his work, from blue hour to sunrise.",
     sv: "Quentin Feinäugle driver contentbyrån Viralense, är medgrundare till Paradeq och bygger på hackathon. Spring 5 km genom hans arbete, från blå timme till soluppgång.",

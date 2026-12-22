@@ -1,4 +1,4 @@
-# quentinbuilds.com
+# QuentinAI (quentinbuilds.com)
 
 Quentin's personal site, told as a 5 km run from blue hour to sunrise. Next.js 15, React 19 and three.js, in English, Swedish and German.
 

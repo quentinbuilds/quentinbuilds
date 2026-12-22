@@ -32,7 +32,7 @@ export default function Nav({ lang }: { lang: Locale }) {
 
   return (
     <header className={`nav${solid ? " nav--solid" : ""}`}>
-      <Link href={`/${lang}`} className="nav__logo" aria-label="Mr.Q">Mr.Q</Link>
+      <Link href={`/${lang}`} className="nav__logo" >QuentinAI</Link>
       <nav className="nav__links" aria-label={ui.menu[lang]}>
         {PAGES.map((p) => <Link key={p} href={`/${lang}/${p}`} aria-current={rest === p ? "page" : undefined}>{ui.nav[p][lang]}</Link>)}
       </nav>

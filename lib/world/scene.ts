@@ -265,7 +265,7 @@ export class Landscape {
       k.cyl(0.035, 0.035, 4.6, CREAM, { at: [fx, 2.3, -4.4] }, 5); k.box(0.95, 2.9, 0.04, col, { at: [fx + 0.5, 3.1, -4.4], rot: [0, 0, 0.06] });
     }
     this.put(k);
-    this.panel(lettering("Mr.Q", 384, 100, CREAM, BLUE, 130), 6.6, 1.65, [x - 0.47, 7, -0.4], { rotY: -Math.PI / 2, lit: 0.5 });
+    this.panel(lettering("QuentinAI", 384, 100, CREAM, BLUE, 130), 6.6, 1.65, [x - 0.47, 7, -0.4], { rotY: -Math.PI / 2, lit: 0.5 });
   }
 
   // ---- every frame

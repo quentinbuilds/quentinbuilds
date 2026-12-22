@@ -100,8 +100,8 @@ writeFileSync(join(out, "index.html"), `<!DOCTYPE html>
 <html lang="en" data-tone="night">
 <head>
 <meta charset="utf-8">
-<title>Quentin builds, eight looks</title>
-<meta name="claude:search" content="Preview of quentinbuilds.com in eight looks to compare (Blue hour, Midsummer, Heat, Noon, Blossom, First snow, After hours, Vinyl), each with its own colours and display font and a switch at the bottom. A personal website told as a 5 km run from blue hour to sunrise. Scroll and a 3D runner passes a landmark for each project, in front of a coastline drawn in coloured characters. Also has work, hackathons with a small walkable pixel map, a reel script timer, about and booking pages, in English, Swedish and German. A portfolio or landing page.">
+<title>QuentinAI, eight looks</title>
+<meta name="claude:search" content="Preview of QuentinAI, the website at quentinbuilds.com, in eight looks to compare (Blue hour, Midsummer, Heat, Noon, Blossom, First snow, After hours, Vinyl), each with its own colours and display font and a switch at the bottom. A personal website told as a 5 km run from blue hour to sunrise. Scroll and a 3D runner passes a landmark for each project, in front of a coastline drawn in coloured characters. Also has work, hackathons with a small walkable pixel map, a reel script timer, about and booking pages, in English, Swedish and German. A portfolio or landing page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="site.css">
 </head>

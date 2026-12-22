@@ -18,7 +18,7 @@ export const metadataFor = (path: string, title?: T, description: T = meta.descr
   return {
     title: full, description: description[lang],
     alternates: { canonical: `/${lang}${path}`, languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])), "x-default": `/en${path}` } },
-    openGraph: { title: full, description: description[lang], url: `/${lang}${path}`, siteName: "quentinbuilds.com", type: "website", locale: lang, images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+    openGraph: { title: full, description: description[lang], url: `/${lang}${path}`, siteName: "QuentinAI", type: "website", locale: lang, images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", images: ["/og.jpg"] },
   };
 };
